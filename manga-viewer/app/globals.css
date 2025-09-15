@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+/* Base styles matching the HTML version */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+  background: linear-gradient(135deg, #f0e6d2 0%, #e6d7c3 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Book container */
+.book-container {
+  position: relative;
+  width: 1040px;
+  height: 690px;
+  perspective: 1500px;
+}
+
+.spread {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+
+.spread.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.page {
+  width: 520px;
+  height: 690px;
+  position: relative;
+  background: #fffcf9;
+  overflow: hidden;
+}
+
+.page.left {
+  box-shadow: inset -10px 0 20px rgba(0,0,0,0.1), -2px 0 5px rgba(0,0,0,0.05);
+  border-right: 1px solid rgba(0,0,0,0.05);
+}
+
+.page.right {
+  box-shadow: inset 10px 0 20px rgba(0,0,0,0.1), 2px 0 5px rgba(0,0,0,0.05);
+  border-left: 1px solid rgba(0,0,0,0.05);
+}
+
+.spread::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.2) 30%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.2) 70%, transparent);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.page.empty {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.manga-page {
+  width: 100%;
+  height: 100%;
+  border: 3px solid #000;
+  background: #fff;
+  padding: 20px;
+  position: relative;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+  background: #fff;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.koma {
+  position: relative;
+  border: 3px solid #000;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.koma-img-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Cover styles */
+.cover-container {
+  position: relative;
+  width: 110%;
+  height: 100%;
+  margin: 0 auto;
+  border: 3px solid #000;
+  background: #fff;
+  overflow: hidden;
+}
+
+.cover-image {
+  position: absolute;
+  top: -10px;
+  left: -25px;
+  right: 5px;
+  bottom: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  object-fit: contain;
+  display: block;
+}
+
+.cover-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  color: #999;
+  pointer-events: none;
+}
+
+.cover-container.has-image .cover-placeholder {
+  display: none;
+}
+
+/* Page 1 layout */
+.koma-1 {
+  width: 100%;
+  height: 350px;
+  border: 3px solid #000;
+  background: #fff;
+  margin-bottom: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.koma-container-bottom {
+  width: 100%;
+  height: 250px;
+  display: flex;
+  gap: 15px;
+}
+
+.koma-2, .koma-3 {
+  flex: 1;
+  height: 100%;
+  border: 3px solid #000;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Page 2 & 3 layouts */
+.layout-p2 {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.layout-p2 .row {
+  display: flex;
+  gap: 12px;
+  flex: 1 0 0;
+}
+
+.layout-p2 .row.top .left { flex: 3; }
+.layout-p2 .row.top .right { flex: 2; }
+.layout-p2 .row.mid .left { flex: 2; }
+.layout-p2 .row.mid .right { flex: 3; }
+.layout-p2 .row.bottom .left { flex: 3; }
+.layout-p2 .row.bottom .right { flex: 2; }
+
+.layout-p3 {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.layout-p3 .row {
+  display: flex;
+  gap: 12px;
+  flex: 1 0 0;
+}
+
+.layout-p3 .row.top .left { flex: 3.5 1 0; }
+.layout-p3 .row.top .right { flex: 1.5 1 0; }
+.layout-p3 .row.mid .left { flex: 1.5 1 0; }
+.layout-p3 .row.mid .right { flex: 3.5 1 0; }
+.layout-p3 .row.bottom .left { flex: 3.5 1 0; }
+.layout-p3 .row.bottom .right { flex: 1.5 1 0; }
+
+/* Page 4 layout */
+.layout-p4 {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.layout-p4 .row {
+  display: flex;
+  gap: 12px;
+}
+
+.layout-p4 .row.top {
+  flex: 0 0 auto;
+}
+
+.layout-p4 .row.top .koma {
+  flex: 1 1 0;
+  aspect-ratio: 1 / 1;
+}
+
+.layout-p4 .row.bottom {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.layout-p4 .row.bottom .koma {
+  flex: 1 1 0;
+  height: 100%;
+}
+
+/* Page 4 koma 3 clickable */
+[data-page="4"] .koma[data-koma="3"] {
+  cursor: zoom-in;
+}
+
+#p4k3 {
+  cursor: zoom-in;
+}
+
+/* Navigation */
+.nav-area {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50px;
+  cursor: pointer;
+  z-index: 20;
+  transition: background-color 0.3s;
+}
+
+.nav-area:hover {
+  background-color: rgba(0,0,0,0.05);
+}
+
+.nav-area.prev {
+  right: 0;
+}
+
+.nav-area.next {
+  left: 0;
+}
+
+.nav-area::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nav-area:hover::after {
+  opacity: 0.5;
+}
+
+.nav-area.prev::after {
+  right: 15px;
+  border-width: 15px 0 15px 20px;
+  border-color: transparent transparent transparent #333;
+}
+
+.nav-area.next::after {
+  left: 15px;
+  border-width: 15px 20px 15px 0;
+  border-color: transparent #333 transparent transparent;
+}
+
+/* Zoom */
+#bookRoot {
+  transform-origin: var(--zoom-origin-x) var(--zoom-origin-y);
+}
+
+#bookRoot.zooming-in {
+  animation: cameraZoomIn 0.7s ease-out forwards;
+}
+
+#bookRoot.zooming-out {
+  animation: cameraZoomOut 0.7s ease-out forwards;
+}
+
+@keyframes cameraZoomIn {
+  0% { transform: scale(1); filter: blur(0px); }
+  100% { transform: scale(25); filter: blur(8px); }
+}
+
+@keyframes cameraZoomOut {
+  0% { transform: scale(25); filter: blur(8px); }
+  100% { transform: scale(1); filter: blur(0px); }
+}
+
+.zoom-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  transition: opacity 0.6s ease-out;
+}
+
+.zoom-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* AI Bot */
+.ai-bot-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.ai-bot-wrapper.active {
+  display: block;
+  opacity: 1;
+}
+
+.ai-bot-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #1a1a2e;
+}
+
+.image-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
